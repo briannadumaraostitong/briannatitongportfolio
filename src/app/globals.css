@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/*
+  Colour tokens. Change a value here and it updates everywhere.
+  Each one becomes a Tailwind colour, e.g. --color-accent -> bg-accent, text-accent, border-accent.
+*/
+@theme {
+  --color-background: #fafaf9; /* page */
+  --color-surface: #ffffff; /* cards, nav */
+  --color-border: #e7e5e4; /* card and section borders */
+  --color-text: #0f172a; /* headings, body */
+  --color-text-muted: #57534e; /* descriptions */
+  --color-text-subtle: #78716c; /* footer, placeholders */
+  --color-accent: #1e3a8a; /* primary buttons, eyebrows, active nav link */
+  --color-accent-soft: #eff6ff; /* tech tags, Lasallia placeholder */
+  --color-accent-ring: #dbeafe; /* circle behind the photo */
+
+  /* Inter is loaded in layout.tsx and exposed as --font-inter */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 20px;
+  --radius-button: 12px;
+}
+
+/* Page container: 1120px of content, 20px side padding on mobile, 32px from md up */
+@utility container-page {
+  width: 100%;
+  max-width: calc(1120px + 64px);
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 48rem) {
+    padding-inline: 32px;
+  }
+}
+
+/* Vertical section spacing: ~56px on mobile, ~96px on desktop */
+@utility section-y {
+  padding-block: 56px;
+  @media (width >= 48rem) {
+    padding-block: 96px;
+  }
+}
+
+/* Small uppercase label above headings */
+@utility eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  @media (width >= 48rem) {
+    font-size: 14px;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Keep section headings from hiding under the sticky navbar when jumped to */
+  section[id] {
+    scroll-margin-top: 80px;
+  }
+
+  /* Visible keyboard focus on every interactive element */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/*
+  Reduced motion: if the visitor's OS asks for less motion, turn off smooth
+  scrolling and make every CSS transition/animation effectively instant.
+  (Motion/JS animations are handled separately by <MotionConfig reducedMotion="user">.)
+*/
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
