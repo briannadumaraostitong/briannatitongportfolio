@@ -6,8 +6,9 @@ export function ProjectCard({ project }: { project: Project }) {
   // Links with an empty href (e.g. BunPlot's GitHub before the URL is filled in) are hidden
   const links = project.links.filter((link) => link.href.trim() !== "");
 
+  // Hover: card lifts 4px (only when motion is OK) and its shadow grows softly
   return (
-    <article className="flex h-full flex-col rounded-card border border-border bg-surface p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-6">
+    <article className="flex h-full flex-col rounded-card border border-border bg-surface p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-[translate,box-shadow] duration-300 ease-out hover:shadow-[0_16px_40px_-12px_rgba(15,23,42,0.18)] motion-safe:hover:-translate-y-1 md:p-6">
       <ProjectMediaArea media={project.media} />
 
       <h3 className="mt-6 text-[22px] font-bold tracking-[-0.01em]">{project.title}</h3>

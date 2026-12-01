@@ -13,8 +13,12 @@ type ButtonLinkProps = {
   children: ReactNode;
 };
 
+/*
+  Hover: lifts 2px. Press: scales to 0.98. Both only when motion is OK (motion-safe:).
+  Tailwind's translate/scale use separate CSS properties, so the two don't overwrite each other.
+*/
 const base =
-  "inline-flex min-h-11 items-center whitespace-nowrap justify-center gap-2 rounded-button px-5 py-2.5 text-[15px] font-semibold transition-colors";
+  "inline-flex min-h-11 items-center whitespace-nowrap justify-center gap-2 rounded-button px-5 py-2.5 text-[15px] font-semibold transition-[color,background-color,border-color,translate,scale] duration-200 ease-out motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.98]";
 
 const variants = {
   primary: "bg-accent text-white hover:bg-[#172f73]",

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { MotionProvider } from "@/components/MotionProvider";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -28,7 +29,14 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        {children}
+        {/*
+          If JavaScript is off, scroll-reveal items would stay invisible (they start at
+          opacity 0 and Motion never runs), so this rule forces them to show.
+        */}
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );
