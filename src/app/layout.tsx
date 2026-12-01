@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { site } from "@/data/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -8,9 +9,10 @@ const inter = Inter({
   display: "swap",
 });
 
-// Full SEO metadata is added in a later phase.
+// Open Graph, Twitter card and metadataBase are added in Phase 6.
 export const metadata: Metadata = {
   title: "Brianna Titong | Portfolio",
+  description: site.description,
 };
 
 export default function RootLayout({
@@ -22,7 +24,7 @@ export default function RootLayout({
         {/* Hidden until focused with the keyboard, then jumps past the navbar */}
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-[var(--radius-button)] focus:bg-surface focus:px-4 focus:py-2 focus:font-semibold focus:text-accent focus:shadow-md"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-button focus:bg-surface focus:px-4 focus:py-2 focus:font-semibold focus:text-accent focus:shadow-md"
         >
           Skip to content
         </a>

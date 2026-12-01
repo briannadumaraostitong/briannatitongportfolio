@@ -13,7 +13,7 @@
   --color-text-subtle: #78716c; /* footer, placeholders */
   --color-accent: #1e3a8a; /* primary buttons, eyebrows, active nav link */
   --color-accent-soft: #eff6ff; /* tech tags, Lasallia placeholder */
-  --color-accent-ring: #dbeafe; /* circle behind the photo */
+  --color-accent-glow: #bfdbfe; /* soft glow behind the photo */
 
   /* Inter is loaded in layout.tsx and exposed as --font-inter */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -51,6 +51,30 @@
   @media (width >= 48rem) {
     font-size: 14px;
   }
+}
+
+/*
+  Hero glow: accent-glow in the centre fading to fully transparent at the edge.
+  `closest-side` makes the gradient end exactly at the circle's edge, so there is no hard rim.
+  The middle stop keeps more colour around the head/shoulders before fading out smoothly.
+  The fading stops use the same colour at lower alpha to avoid a greyish fade.
+*/
+@utility hero-glow {
+  background: radial-gradient(
+    closest-side,
+    var(--color-accent-glow) 0%,
+    rgb(191 219 254 / 0.75) 45%,
+    rgb(191 219 254 / 0) 100%
+  );
+}
+
+/*
+  Fades the bottom of the cutout photo so its flat cut edge disappears:
+  fully visible down to 78%, transparent at 100%. -webkit- prefix for Safari.
+*/
+@utility fade-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
 }
 
 @layer base {
