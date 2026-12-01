@@ -90,9 +90,12 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Keep section headings from hiding under the sticky navbar when jumped to */
+  /*
+    Keep sections from hiding under the sticky navbar when jumped to.
+    64px = navbar height (h-16); the section's own top padding adds the breathing room.
+  */
   section[id] {
-    scroll-margin-top: 80px;
+    scroll-margin-top: 64px;
   }
 
   /* Visible keyboard focus on every interactive element */

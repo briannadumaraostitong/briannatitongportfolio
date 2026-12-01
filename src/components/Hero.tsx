@@ -7,8 +7,11 @@ export function Hero() {
   return (
     <section id="about" aria-labelledby="hero-title" className="container-page section-y">
       <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
-        {/* Text column (below the photo on mobile and tablet, left column from 1024px) */}
-        <div className="order-last lg:order-first">
+        {/*
+          Text column: below the photo and centred on mobile/tablet,
+          left column and left-aligned from 1024px (lg).
+        */}
+        <div className="order-last text-center lg:order-first lg:text-left">
           <p className="eyebrow">Hi, I&apos;m</p>
           <h1
             id="hero-title"
@@ -17,11 +20,12 @@ export function Hero() {
             {site.name}
           </h1>
           <p className="mt-4 text-[18px] font-medium text-text md:text-[20px]">{site.subtitle}</p>
-          <p className="mt-3 max-w-[46ch] text-pretty text-[16px] text-text-muted md:text-[17px]">
+          {/* max-w keeps lines readable; mx-auto centres the box when stacked */}
+          <p className="mx-auto mt-3 max-w-[520px] text-pretty text-[16px] text-text-muted md:text-[17px] lg:mx-0">
             {site.tagline}
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
             <ButtonLink href="#projects" variant="primary" className="w-full sm:w-auto">
               View Projects
               <ArrowDownIcon />
