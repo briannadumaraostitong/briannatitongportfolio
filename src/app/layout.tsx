@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { MotionProvider } from "@/components/MotionProvider";
-import { site } from "@/data/site";
+import { SITE_URL, site } from "@/data/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -10,10 +10,37 @@ const inter = Inter({
   display: "swap",
 });
 
-// Open Graph, Twitter card and metadataBase are added in Phase 6.
+const title = "Brianna Titong | Portfolio";
+
+/*
+  SEO and link-preview tags.
+  - metadataBase turns relative URLs (like the OG image) into full URLs using SITE_URL.
+  - The preview image itself comes from app/opengraph-image.tsx (added automatically).
+  - The favicon comes from app/icon.tsx and app/apple-icon.tsx (also automatic).
+*/
 export const metadata: Metadata = {
-  title: "Brianna Titong | Portfolio",
+  metadataBase: new URL(SITE_URL),
+  title,
   description: site.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: site.name,
+    title,
+    description: site.description,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: site.description,
+  },
+};
+
+// Colours the browser UI (e.g. the address bar on mobile) to match the page background
+export const viewport: Viewport = {
+  themeColor: "#FAFAF9",
 };
 
 export default function RootLayout({
