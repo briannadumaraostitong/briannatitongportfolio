@@ -1,7 +1,7 @@
 // Project cards. To add a project, add one object to the `projects` array.
 
-// >>> FILL THIS IN: your BunPlot GitHub repo URL. While empty, the GitHub button is hidden. <<<
-export const BUNPLOT_REPO_URL = "";
+// BunPlot's GitHub repo. If set to "", the GitHub button on the BunPlot card is hidden.
+export const BUNPLOT_REPO_URL = "https://github.com/briannadumaraostitong/BunPlot";
 
 export type ProjectLink = {
   label: string;
