@@ -9,9 +9,21 @@ export type ProjectLink = {
   variant: "primary" | "secondary";
 };
 
+export type Screenshot = {
+  /** Path inside /public, e.g. "/bunplot-1.png". Missing files are skipped automatically. */
+  src: string;
+  /** Short description of what the screenshot shows (read by screen readers) */
+  alt: string;
+  /**
+   * Which part stays visible when the image is cropped to the 16:10 frame
+   * (CSS object-position). Default "top". E.g. "left top" keeps the left edge.
+   */
+  position?: string;
+};
+
 export type ProjectMedia =
-  // Screenshots from /public, shown in a browser-window frame
-  | { kind: "screenshots"; images: { src: string; alt: string }[] }
+  // Screenshots from /public, shown in a browser-window frame (a placeholder if none exist)
+  | { kind: "screenshots"; images: Screenshot[] }
   // No screenshot: a tinted box with an icon and a short label
   | { kind: "placeholder"; icon: "book"; label: string };
 
@@ -36,9 +48,10 @@ export const projects: Project[] = [
     media: {
       kind: "screenshots",
       images: [
-        { src: "/bunplot-1.png", alt: "BunPlot screenshot" },
-        { src: "/bunplot-2.png", alt: "BunPlot screenshot 2" },
-        { src: "/bunplot-3.png", alt: "BunPlot screenshot 3" },
+        // Screenshots are wider than 16:10, so the sides get cropped; `position` picks what stays
+        { src: "/bunplot-1.png", alt: "BunPlot landing page", position: "35% top" },
+        { src: "/bunplot-2.png", alt: "BunPlot timeline view of a sample novel", position: "left top" },
+        { src: "/bunplot-3.png", alt: "BunPlot export dialog with a PDF preview" },
       ],
     },
   },
@@ -50,6 +63,9 @@ export const projects: Project[] = [
     links: [
       { label: "GitHub", href: "https://github.com/shanaczane/lasallia", variant: "secondary" },
     ],
-    media: { kind: "placeholder", icon: "book", label: "Team capstone project" },
+    media: {
+      kind: "screenshots",
+      images: [{ src: "/lasallia-1.png", alt: "Lasallia sign-in page" }],
+    },
   },
 ];

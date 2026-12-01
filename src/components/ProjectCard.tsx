@@ -1,5 +1,8 @@
 import type { Project, ProjectMedia } from "@/data/projects";
+import { publicFileExists } from "@/lib/publicFiles";
+import { BrowserFrame } from "./BrowserFrame";
 import { ButtonLink } from "./ButtonLink";
+import { ScreenshotGallery } from "./ScreenshotGallery";
 import { BookIcon, ExternalLinkIcon, GitHubIcon, ImageIcon } from "./icons";
 
 export function ProjectCard({ project }: { project: Project }) {
@@ -9,7 +12,7 @@ export function ProjectCard({ project }: { project: Project }) {
   // Hover: card lifts 4px (only when motion is OK) and its shadow grows softly
   return (
     <article className="flex h-full flex-col rounded-card border border-border bg-surface p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-[translate,box-shadow] duration-300 ease-out hover:shadow-[0_16px_40px_-12px_rgba(15,23,42,0.18)] motion-safe:hover:-translate-y-1 md:p-6">
-      <ProjectMediaArea media={project.media} />
+      <ProjectMediaArea media={project.media} title={project.title} />
 
       <h3 className="mt-6 text-[22px] font-bold tracking-[-0.01em]">{project.title}</h3>
       <p className="mt-2 text-[15px] text-text-muted md:text-[16px]">{project.description}</p>
@@ -39,7 +42,8 @@ export function ProjectCard({ project }: { project: Project }) {
   );
 }
 
-function ProjectMediaArea({ media }: { media: ProjectMedia }) {
+function ProjectMediaArea({ media, title }: { media: ProjectMedia; title: string }) {
+  // For projects with no screenshots planned: a tinted box with an icon and label
   if (media.kind === "placeholder") {
     return (
       <div className="flex aspect-[16/10] flex-col items-center justify-center gap-3 rounded-[14px] bg-accent-soft text-accent">
@@ -49,19 +53,20 @@ function ProjectMediaArea({ media }: { media: ProjectMedia }) {
     );
   }
 
-  // Screenshots go inside a simple browser-window frame.
-  // Real images are wired in Phase 5; for now this shows the neutral placeholder.
+  // Keep only screenshots whose files really exist in /public (checked at build time)
+  const images = media.images.filter((image) => publicFileExists(image.src));
+
+  if (images.length > 0) {
+    return <ScreenshotGallery images={images} projectTitle={title} />;
+  }
+
+  // Fallback when no screenshot file exists: neutral placeholder instead of a broken image
   return (
-    <div className="overflow-hidden rounded-[14px] border border-border bg-background">
-      <div className="flex h-8 items-center gap-1.5 border-b border-border bg-surface px-3" aria-hidden="true">
-        <span className="size-2.5 rounded-full bg-border" />
-        <span className="size-2.5 rounded-full bg-border" />
-        <span className="size-2.5 rounded-full bg-border" />
-      </div>
+    <BrowserFrame>
       <div className="flex aspect-[16/10] flex-col items-center justify-center gap-2 text-text-subtle">
         <ImageIcon width={32} height={32} strokeWidth={1.5} />
         <p className="text-[14px]">Screenshot coming soon</p>
       </div>
-    </div>
+    </BrowserFrame>
   );
 }

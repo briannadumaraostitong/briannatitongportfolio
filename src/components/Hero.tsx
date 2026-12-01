@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { site } from "@/data/site";
+import { publicFileExists } from "@/lib/publicFiles";
 import { ButtonLink } from "./ButtonLink";
 import { ArrowDownIcon, DownloadIcon } from "./icons";
 
@@ -16,6 +17,11 @@ const fadeUp = "motion-safe:animate-fade-up";
 const delay = (step: number): CSSProperties => ({ animationDelay: `${step * 80}ms` });
 
 export function Hero() {
+  // Build-time reminder: the Download Resume button needs public/resume.pdf
+  if (!publicFileExists(site.resumeUrl)) {
+    console.warn(`[portfolio] public${site.resumeUrl} is missing: "Download Resume" will 404.`);
+  }
+
   return (
     <section id="about" aria-labelledby="hero-title" className="container-page section-y">
       <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
