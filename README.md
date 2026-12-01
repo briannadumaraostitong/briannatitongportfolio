@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Brianna Titong · Portfolio
 
-## Getting Started
+A one-page personal portfolio: about, projects, skills and contact.
 
-First, run the development server:
+**Live:** https://briannatitongportfolio.vercel.app
+
+## Tech
+
+- [Next.js](https://nextjs.org) (App Router) + TypeScript
+- Tailwind CSS
+- [Motion](https://motion.dev) for scroll reveals
+- Fully static: no backend, database, API routes or environment variables
+- Deployed on Vercel
+
+## Run it locally
+
+Requires Node.js 20 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Other scripts:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build    # production build (also checks types)
+npm run start    # serve the production build
+npm run lint     # ESLint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where to edit content
 
-## Learn More
+| What | File |
+|---|---|
+| Name, hero text, meta description, contact links, site URL (`SITE_URL`) | `src/data/site.ts` |
+| Projects (text, tags, links, screenshots). BunPlot's GitHub link is `BUNPLOT_REPO_URL` at the top | `src/data/projects.ts` |
+| Skills | `src/data/skills.ts` |
+| Colours, radius, spacing, animation keyframes | `src/app/globals.css` |
+| Slideshow speed (`SLIDE_MS`) | `src/components/ScreenshotGallery.tsx` |
+| Link-preview image, favicon | `src/app/opengraph-image.tsx`, `src/app/icon.tsx`, `src/app/apple-icon.tsx` |
 
-To learn more about Next.js, take a look at the following resources:
+Files in `public/`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `profile.webp`: hero photo (a transparent cutout); also used in the link-preview image
+- `resume.pdf`: downloaded by the "Download Resume" button
+- `bunplot-1.png`, `bunplot-2.png`, `bunplot-3.png`, `lasallia-1.png`: project screenshots
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Missing screenshots are detected at build time and replaced with a neutral placeholder. After adding or removing a file in `public/`, restart `npm run dev`.
 
-## Deploy on Vercel
+## Project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+src/
+  app/          layout, page, global styles, generated images, robots, sitemap
+  components/   one file per section, plus small shared pieces
+  data/         all page content
+  lib/          build-time helpers (file check, font for generated images)
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Accessibility
+
+- Semantic landmarks, one `h1`, skip link, visible focus styles, keyboard-friendly navigation
+- Text contrast of at least 4.5:1
+- Respects `prefers-reduced-motion`: animations and the slideshow autoplay are turned off
